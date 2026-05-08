@@ -1,0 +1,22 @@
+[package]
+name = "gdtf_parser"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+[lib]
+doctest = false
+
+[dependencies]
+derive_more = { version = "2.1.1", features = ["display", "full", "into"] }
+quick-xml = { version = "0.39.2", features = ["serialize"] }
+serde = { version = "1.0.228", features = ["derive"] }
+uuid = { version = "1.22.0", features = ["serde"] }
+zip = "8.2.0"
+
+[dev-dependencies]
+insta = { version = "1.46.3", features = ["yaml"] }
+serde_json = "1"
+
+[profile.dev.package]
+insta.opt-level = 3
+similar.opt-level = 3

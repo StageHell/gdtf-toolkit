@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<GDTF DataVersion="1.2">
+  <FixtureType
+        Name="ValidName"
+        ShortName="S"
+        LongName="Long"
+        Manufacturer="ACME"
+        Description="Desc"
+        FixtureTypeID="308EA87D-7164-42DE-8106-A6D273F57A51"
+        CanHaveChildren="Yes"
+        ThumbnailOffsetX="21"
+        ThumbnailOffsetY="2"
+        RefFT="308EA87D-7164-42DE-8106-A6D273F57A51"
+        Thumbnail="fun/path/without/filetype"
+    >
+    <AttributeDefinitions>
+      <ActivationGroups>
+        <ActivationGroup Name="ColorRGB" />
+      </ActivationGroups>
+      <FeatureGroups>
+        <FeatureGroup Name="Dimmer" Pretty="Dimmer">
+          <Feature Name="Dimmer" />
+        </FeatureGroup>
+      </FeatureGroups>
+      <Attributes>
+        <Attribute
+                    Feature="Dimmer.Dimmer"
+                    Name="Dimmer"
+                    PhysicalUnit="Percent"
+                    Pretty="Dim"
+                    ActivationGroup="test.node"
+                    MainAttribute="fancy.test.node"
+                    Color="0.300000,0.600000,71.500000"
+                >
+                <SubPhysicalUnit
+                        Type="Amplitude"
+                        PhysicalUnit="Percent"
+                        PhysicalFrom="0"
+                        PhysicalTo="1"
+                    />        </Attribute>
+      </Attributes>
+    </AttributeDefinitions>
+    <Wheels>
+      <Wheel Name="ColorWheel">
+        <Slot Name="Red" Color="0.300000,0.600000,71.500000" />
+        <Slot Name="Green" Color="0.300000,0.600000,71.500000" />
+      </Wheel>
+      <Wheel Name="PrismWheel">
+      <Slot Name="Red" Color="0.640000,0.330000,21.260000" />
+              <Slot Name="Green" Color="0.300000,0.600000,71.500000" />
+              </Wheel>
+              <Wheel Name="MonoChromeColorWheel">
+              <Facet
+                    Color="0.312700,0.329000,100.000000"
+                    Rotation="{1.000000,0.000000,0.000000},{0.000000,1.000000,0.000000},{0.000000,0.000000,1.000000}"
+                />
+                </Wheel>
+                <Wheel Name="crazyName">
+        <AnimationSystem
+                    P1="0.000000,0.000000"
+                    P2="1.000000,0.000000"
+                    P3="0.500000,1.000000"
+                    Radius="0.500000"
+                />
+      </Wheel>
+    </Wheels>
+    <Geometries>
+       <Geometry
+                Model="Body"
+                Name="Master"
+                Position="{1.000000,0.000000,0.000000,0.000000}{0.000000,1.000000,0.000000,0.000000}{0.000000,0.000000,1.000000,0.000000}{0,0,0,1}"
+            >
+         <Beam
+                    BeamAngle="50.000000"
+                    BeamRadius="0.055000"
+                    BeamType="Wash"
+                    ColorRenderingIndex="90"
+                    ColorTemperature="2900.000000"
+                    FieldAngle="87.000000"
+                    LampType="LED"
+                    LuminousFlux="7000.000000"
+                    Model="Lamp"
+                    Name="Blinder Lens 1"
+                    Position="{1.000000,0.000000,0.000000,-0.100000}{0.000000,0.000000,-1.000000,-0.060000}{0.000000,1.000000,0.000000,0.100000}{0,0,0,1}"
+                    PowerConsumption="300.000000"
+                    RectangleRatio="1.777700"
+                    ThrowRatio="1.000000"
+                />
+         <Beam
+                    BeamAngle="50.000000"
+                    BeamRadius="0.055000"
+                    BeamType="Wash"
+                    ColorRenderingIndex="90"
+                    ColorTemperature="2900.000000"
+                    FieldAngle="87.000000"
+                    LampType="LED"
+                    LuminousFlux="7000.000000"
+                    Model="Lamp"
+                    Name="Blinder Lens 2"
+                    Position="{1.000000,0.000000,0.000000,0.100000}{0.000000,0.000000,-1.000000,-0.060000}{0.000000,1.000000,0.000000,0.100000}{0,0,0,1}"
+                    PowerConsumption="300.000000"
+                    RectangleRatio="1.777700"
+                    ThrowRatio="1.000000"
+                />
+         <Beam
+                    BeamAngle="50.000000"
+                    BeamRadius="0.055000"
+                    BeamType="Wash"
+                    ColorRenderingIndex="90"
+                    ColorTemperature="2900.000000"
+                    FieldAngle="87.000000"
+                    LampType="LED"
+                    LuminousFlux="7000.000000"
+                    Model="Lamp"
+                    Name="Blinder Lens 3"
+                    Position="{1.000000,0.000000,0.000000,-0.100000}{0.000000,0.000000,-1.000000,-0.060000}{0.000000,1.000000,0.000000,-0.100000}{0,0,0,1}"
+                    PowerConsumption="300.000000"
+                    RectangleRatio="1.777700"
+                    ThrowRatio="1.000000"
+                />
+         <Beam
+                    BeamAngle="50.000000"
+                    BeamRadius="0.055000"
+                    BeamType="Wash"
+                    ColorRenderingIndex="90"
+                    ColorTemperature="2900.000000"
+                    FieldAngle="87.000000"
+                    LampType="LED"
+                    LuminousFlux="7000.000000"
+                    Model="Lamp"
+                    Name="Blinder Lens 4"
+                    Position="{1.000000,0.000000,0.000000,0.100000}{0.000000,0.000000,-1.000000,-0.060000}{0.000000,1.000000,0.000000,-0.100000}{0,0,0,1}"
+                    PowerConsumption="300.000000"
+                    RectangleRatio="1.777700"
+                    ThrowRatio="1.000000"
+                />
+       </Geometry>
+     </Geometries>
+    <DMXModes/>
+  </FixtureType>
+</GDTF>

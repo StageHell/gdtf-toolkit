@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<GDTF DataVersion="1.2">
+  <FixtureType
+        Name="ValidName"
+        ShortName="S"
+        LongName="Long"
+        Manufacturer="ACME"
+        Description="Desc"
+        FixtureTypeID="308EA87D-7164-42DE-8106-A6D273F57A51"
+        CanHaveChildren="Yes"
+    >
+    <AttributeDefinitions>
+      <ActivationGroups>
+        <ActivationGroup Name="ColorRGB" />
+      </ActivationGroups>
+      <FeatureGroups>
+        <FeatureGroup Name="Dimmer" Pretty="Dimmer">
+          <Feature Name="Dimmer" />
+        </FeatureGroup>
+      </FeatureGroups>
+      <Attributes>
+        <Attribute
+                    Feature="Dimmer.Dimmer"
+                    Name="Dimmer"
+                    PhysicalUnit="None"
+                    Pretty="Dim"
+                />
+      </Attributes>
+    </AttributeDefinitions>
+    <Wheels>
+      <Wheel Name="ColorWheel">
+        <Slot Name="Red" Color="0.640000,0.330000,21.260000" />
+        <Slot Name="Green" Color="0.300000,0.600000,71.500000" />
+      </Wheel>
+    </Wheels>
+    <Geometries>
+    </Geometries>
+    <DMXModes/>
+  </FixtureType>
+</GDTF>

@@ -1,0 +1,159 @@
+---
+source: src/xml_parser.rs
+expression: ft
+---
+FixtureType:
+  "@Name": ValidName
+  "@ShortName": S
+  "@LongName": Long
+  "@Manufacturer": ACME
+  "@Description": Desc
+  "@FixtureTypeID": 308ea87d-7164-42de-8106-a6d273f57a51
+  "@Thumbnail": fun/path/without/filetype
+  "@ThumbnailOffsetX": 21
+  "@ThumbnailOffsetY": 2
+  "@RefFT": 308ea87d-7164-42de-8106-a6d273f57a51
+  "@CanHaveChildren": "Yes"
+  AttributeDefinitions:
+    ActivationGroups:
+      ActivationGroup:
+        - "@Name": ColorRGB
+    FeatureGroups:
+      FeatureGroup:
+        - "@Name": Dimmer
+          "@Pretty": Dimmer
+          Feature:
+            - "@Name": Dimmer
+    Attributes:
+      Attribute:
+        - "@Name": Dimmer
+          "@Pretty": Dim
+          "@ActivationGroup": test.node
+          "@Feature": Dimmer.Dimmer
+          "@MainAttribute": fancy.test.node
+          "@PhysicalUnit": Percent
+          "@Color": "0.3,0.6,71.5"
+          SubPhysicalUnit:
+            - "@Type": Amplitude
+              "@PhysicalUnit": Percent
+              "@PhysicalFrom": 0
+              "@PhysicalTo": 1
+  Wheels:
+    Wheel:
+      - "@Name": ColorWheel
+        Slot:
+          - "@Name": Red
+            "@Color": "0.3,0.6,71.5"
+            "@Filter": ~
+            "@MediaFileName": ~
+            Facet: []
+          - "@Name": Green
+            "@Color": "0.3,0.6,71.5"
+            "@Filter": ~
+            "@MediaFileName": ~
+            Facet: []
+        Facet: []
+        AnimationSystem: ~
+      - "@Name": PrismWheel
+        Slot:
+          - "@Name": Red
+            "@Color": "0.64,0.33,21.26"
+            "@Filter": ~
+            "@MediaFileName": ~
+            Facet: []
+          - "@Name": Green
+            "@Color": "0.3,0.6,71.5"
+            "@Filter": ~
+            "@MediaFileName": ~
+            Facet: []
+        Facet: []
+        AnimationSystem: ~
+      - "@Name": MonoChromeColorWheel
+        Slot: []
+        Facet:
+          - "@Color": "0.3127,0.329,100"
+            "@Rotation": "1.000000,0.000000,0.000000,0.000000,1.000000,0.000000,0.000000,0.000000,1.000000"
+        AnimationSystem: ~
+      - "@Name": crazyName
+        Slot: []
+        Facet: []
+        AnimationSystem:
+          "@P1": "0,0"
+          "@P2": "1,0"
+          "@P3": "0.5,1"
+          "@Radius": 0.5
+  PhysicalDescriptions: ~
+  Models: ~
+  Geometries:
+    $value:
+      - Geometry:
+          "@Name": Master
+          "@Model": Body
+          "@Position": "{1.000000,0.000000,0.000000,0.000000}{0.000000,1.000000,0.000000,0.000000}{0.000000,0.000000,1.000000,0.000000}{0.000000,0.000000,0.000000,1.000000}"
+          $value:
+            - Beam:
+                "@Name": Blinder Lens 1
+                "@Model": Lamp
+                "@Position": "{1.000000,0.000000,0.000000,-0.100000}{0.000000,0.000000,-1.000000,-0.060000}{0.000000,1.000000,0.000000,0.100000}{0.000000,0.000000,0.000000,1.000000}"
+                "@LampType": LED
+                "@PowerConsumption": 300
+                "@LuminousFlux": 7000
+                "@ColorTemperature": 2900
+                "@BeamAngle": 50
+                "@FieldAngle": 87
+                "@ThrowRatio": 1
+                "@RectangleRatio": 1.7777
+                "@BeamRadius": 0.055
+                "@BeamType": Wash
+                "@ColorRenderingIndex": 90
+            - Beam:
+                "@Name": Blinder Lens 2
+                "@Model": Lamp
+                "@Position": "{1.000000,0.000000,0.000000,0.100000}{0.000000,0.000000,-1.000000,-0.060000}{0.000000,1.000000,0.000000,0.100000}{0.000000,0.000000,0.000000,1.000000}"
+                "@LampType": LED
+                "@PowerConsumption": 300
+                "@LuminousFlux": 7000
+                "@ColorTemperature": 2900
+                "@BeamAngle": 50
+                "@FieldAngle": 87
+                "@ThrowRatio": 1
+                "@RectangleRatio": 1.7777
+                "@BeamRadius": 0.055
+                "@BeamType": Wash
+                "@ColorRenderingIndex": 90
+            - Beam:
+                "@Name": Blinder Lens 3
+                "@Model": Lamp
+                "@Position": "{1.000000,0.000000,0.000000,-0.100000}{0.000000,0.000000,-1.000000,-0.060000}{0.000000,1.000000,0.000000,-0.100000}{0.000000,0.000000,0.000000,1.000000}"
+                "@LampType": LED
+                "@PowerConsumption": 300
+                "@LuminousFlux": 7000
+                "@ColorTemperature": 2900
+                "@BeamAngle": 50
+                "@FieldAngle": 87
+                "@ThrowRatio": 1
+                "@RectangleRatio": 1.7777
+                "@BeamRadius": 0.055
+                "@BeamType": Wash
+                "@ColorRenderingIndex": 90
+            - Beam:
+                "@Name": Blinder Lens 4
+                "@Model": Lamp
+                "@Position": "{1.000000,0.000000,0.000000,0.100000}{0.000000,0.000000,-1.000000,-0.060000}{0.000000,1.000000,0.000000,-0.100000}{0.000000,0.000000,0.000000,1.000000}"
+                "@LampType": LED
+                "@PowerConsumption": 300
+                "@LuminousFlux": 7000
+                "@ColorTemperature": 2900
+                "@BeamAngle": 50
+                "@FieldAngle": 87
+                "@ThrowRatio": 1
+                "@RectangleRatio": 1.7777
+                "@BeamRadius": 0.055
+                "@BeamType": Wash
+                "@ColorRenderingIndex": 90
+  DMXModes:
+    DMXMode: []
+  Revisions: ~
+  FTPresets: ~
+  Protocols: ~
+"@DataVersion": "1.2"
