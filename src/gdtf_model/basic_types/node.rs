@@ -13,7 +13,7 @@ use std::str::FromStr;
 /// # Examples
 ///
 /// ```
-/// use gdtf_parser::gdtf_model::basic_types::Node;
+/// use gdtf_toolkit::gdtf_model::basic_types::Node;
 ///
 /// let node: Node = "Emitter.Red".parse().unwrap();
 /// assert_eq!(node.get(0), Some("Emitter"));

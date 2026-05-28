@@ -1,4 +1,4 @@
-//! # gdtf_parser
+//! # gdtf-toolkit
 //!
 //! A Rust parser for the **General Device Type Format** (GDTF) v1.2 specification.
 //!
@@ -12,7 +12,7 @@
 //!
 //! ```no_run
 //! use std::path::Path;
-//! use gdtf_parser::parse_gdtf_file;
+//! use gdtf_toolkit::parse_gdtf_file;
 //!
 //! let gdtf = parse_gdtf_file(Path::new("MyFixture.gdtf")).unwrap();
 //! println!("{}", gdtf.fixture_type.name);
@@ -21,7 +21,7 @@
 //! ### From raw XML bytes
 //!
 //! ```no_run
-//! use gdtf_parser::parse_gdtf_from_xml;
+//! use gdtf_toolkit::parse_gdtf_from_xml;
 //!
 //! let xml = std::fs::read("description.xml").unwrap();
 //! let gdtf = parse_gdtf_from_xml(&xml).unwrap();
@@ -77,7 +77,7 @@ pub use xml_parser::parse_gdtf_from_xml;
 ///
 /// ```no_run
 /// use std::path::Path;
-/// use gdtf_parser::parse_gdtf_file;
+/// use gdtf_toolkit::parse_gdtf_file;
 ///
 /// let gdtf = parse_gdtf_file(Path::new("Robe_Robin_100.gdtf")).unwrap();
 /// println!("Manufacturer: {}", gdtf.fixture_type.manufacturer);

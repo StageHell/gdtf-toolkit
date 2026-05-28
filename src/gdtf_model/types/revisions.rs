@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-use crate::gdtf_model::basic_types::{Uint};
+use crate::gdtf_model::basic_types::Uint;
 
 /// Collection of device type revisions.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Default)]

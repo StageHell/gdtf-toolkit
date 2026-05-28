@@ -1,8 +1,9 @@
 [package]
-name = "gdtf_parser"
+name = "gdtf-toolkit"
 version = "0.1.0"
 edition = "2024"
 license = "MIT OR Apache-2.0"
+description = "A Rust toolkit for parsing GDTF (General Device Type Format) v1.2 fixture description files"
 [lib]
 doctest = false
 

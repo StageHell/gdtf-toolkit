@@ -11,7 +11,7 @@ use serde::{Deserialize, Serialize};
 ///
 /// ```no_run
 /// use std::path::Path;
-/// use gdtf_parser::parse_gdtf_file;
+/// use gdtf_toolkit::parse_gdtf_file;
 ///
 /// let gdtf = parse_gdtf_file(Path::new("fixture.gdtf")).unwrap();
 ///

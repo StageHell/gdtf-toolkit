@@ -19,7 +19,10 @@ impl FromStr for Hex {
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let s = s.trim();
-        let hex_str = s.strip_prefix("0x").or_else(|| s.strip_prefix("0X")).unwrap_or(s);
+        let hex_str = s
+            .strip_prefix("0x")
+            .or_else(|| s.strip_prefix("0X"))
+            .unwrap_or(s);
         u32::from_str_radix(hex_str, 16)
             .map(Hex)
             .map_err(|e| format!("Invalid hex value '{s}': {e}"))

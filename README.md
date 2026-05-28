@@ -1,6 +1,6 @@
-# gdtf_parser
+# gdtf-toolkit
 
-A Rust parser for the **General Device Type Format** (GDTF) v1.2 specification.
+A Rust toolkit for parsing **General Device Type Format** (GDTF) v1.2 fixture description files.
 
 GDTF is an XML-based open standard for describing moving lights and other entertainment fixtures. A `.gdtf` file is a ZIP archive containing a `description.xml` at its root.
 
@@ -8,23 +8,23 @@ GDTF is an XML-based open standard for describing moving lights and other entert
 
 ```toml
 [dependencies]
-gdtf_parser = "0.1"
+gdtf-toolkit = "0.1"
 ```
 
 ### Parse a `.gdtf` file
 
 ```rust
 use std::path::Path;
-use gdtf_parser::parse_gdtf_file;
+use gdtf_toolkit::parse_gdtf_file;
 
-let gdtf = parse_gdtf_file(Path::new("Robe_Robin_100.gdtf"))?;
+let gdtf = parse_gdtf_file(Path::new("MyFixture.gdtf"))?;
 println!("{} - {}", gdtf.fixture_type.manufacturer, gdtf.fixture_type.name);
 ```
 
 ### Parse raw XML
 
 ```rust
-use gdtf_parser::parse_gdtf_from_xml;
+use gdtf_toolkit::parse_gdtf_from_xml;
 
 let xml = std::fs::read("description.xml")?;
 let gdtf = parse_gdtf_from_xml(&xml)?;
@@ -79,4 +79,4 @@ Supports the full GDTF v1.2 (Draft 1) specification including:
 
 ## License
 
-MIT
+MIT OR Apache-2.0

@@ -1,8 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-use crate::gdtf_model::basic_types::{
-    Ces, ColorCie, Float, Int, Interpolation, Mode, Name, Uint,
-};
+use crate::gdtf_model::basic_types::{Ces, ColorCie, Float, Int, Interpolation, Mode, Name, Uint};
 
 /// Root container for the `<PhysicalDescriptions>` section of a GDTF fixture type.
 ///

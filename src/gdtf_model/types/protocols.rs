@@ -128,7 +128,9 @@ mod tests {
         assert_eq!(rdm.software_version_ids.len(), 1);
         assert_eq!(rdm.software_version_ids[0].dmx_personalities.len(), 2);
         assert_eq!(
-            rdm.software_version_ids[0].dmx_personalities[0].dmx_mode.to_string(),
+            rdm.software_version_ids[0].dmx_personalities[0]
+                .dmx_mode
+                .to_string(),
             "Mode1"
         );
     }

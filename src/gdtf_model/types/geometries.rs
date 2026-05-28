@@ -277,7 +277,10 @@ pub struct Beam {
     pub beam_type: BeamType,
 
     /// CRI value per TM-30 (0–100).
-    #[serde(rename = "@ColorRenderingIndex", default = "default_color_rendering_index")]
+    #[serde(
+        rename = "@ColorRenderingIndex",
+        default = "default_color_rendering_index"
+    )]
     pub color_rendering_index: Uint,
 
     /// Optional link to an emitter spectrum defined in `PhysicalDescriptions`.
@@ -382,11 +385,17 @@ pub struct Structure {
     pub cross_section_type: Option<String>,
 
     /// Cross section height. Unit: m.
-    #[serde(rename = "@CrossSectionHeight", skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "@CrossSectionHeight",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub cross_section_height: Option<Float>,
 
     /// Cross section wall thickness. Unit: m.
-    #[serde(rename = "@CrossSectionWallThickness", skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "@CrossSectionWallThickness",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub cross_section_wall_thickness: Option<Float>,
 
     /// Truss cross section identifier string.

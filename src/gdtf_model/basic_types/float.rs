@@ -16,7 +16,7 @@ use serde::{Deserialize, Serialize};
 /// # Examples
 ///
 /// ```
-/// use gdtf_parser::gdtf_model::basic_types::Float;
+/// use gdtf_toolkit::gdtf_model::basic_types::Float;
 ///
 /// let f: Float = "3.14".parse().unwrap();
 /// assert_eq!(*f, 3.14_f32);

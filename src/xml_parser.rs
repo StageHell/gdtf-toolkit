@@ -1,6 +1,6 @@
 use crate::gdtf_model::gdtf::Gdtf;
 
-/// Parse a GDTF `description.xml` from raw UTF-8 bytes.
+/// Parse a GDTF `description.xml` from raw bytes.
 ///
 /// This is the low-level entry point used internally by [`parse_gdtf_file`](crate::parse_gdtf_file).
 /// It is also useful when you have already extracted the XML content from a `.gdtf`
@@ -14,7 +14,7 @@ use crate::gdtf_model::gdtf::Gdtf;
 /// # Example
 ///
 /// ```no_run
-/// use gdtf_parser::parse_gdtf_from_xml;
+/// use gdtf_toolkit::parse_gdtf_from_xml;
 ///
 /// let xml = std::fs::read("description.xml").unwrap();
 /// let gdtf = parse_gdtf_from_xml(&xml).unwrap();
