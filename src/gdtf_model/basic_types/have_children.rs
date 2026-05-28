@@ -1,16 +1,11 @@
 use serde::{Deserialize, Serialize};
 
 /// Whether a model can have child geometries, per GDTF.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum CanHaveChildren {
+    #[default]
     Yes,
     No,
-}
-
-impl Default for CanHaveChildren {
-    fn default() -> Self {
-        CanHaveChildren::Yes
-    }
 }
 
 impl CanHaveChildren {

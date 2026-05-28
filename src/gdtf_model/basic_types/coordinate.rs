@@ -1,3 +1,5 @@
+use std::str::FromStr;
+
 use derive_more::Display;
 use serde::{Deserialize, Serialize};
 
@@ -18,9 +20,13 @@ impl Coordinate {
     pub fn new(x: Float, y: Float) -> Self {
         Coordinate { x, y }
     }
+}
+
+impl FromStr for Coordinate {
+    type Err = String;
 
     /// Parses a `"x,y"` string (e.g. `"0.500000,1.000000"`).
-    pub fn from_str(s: &str) -> Result<Self, String> {
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
         let parts: Vec<&str> = s.splitn(2, ',').collect();
         if parts.len() != 2 {
             return Err(format!("expected 'x,y' format, got '{}'", s));
@@ -52,7 +58,7 @@ impl<'de> Deserialize<'de> for Coordinate {
         D: serde::Deserializer<'de>,
     {
         let s: String = Deserialize::deserialize(deserializer)?;
-        Coordinate::from_str(&s).map_err(serde::de::Error::custom)
+        s.parse().map_err(serde::de::Error::custom)
     }
 }
 
@@ -67,6 +73,8 @@ impl Serialize for Coordinate {
 
 #[cfg(test)]
 mod tests {
+    use std::str::FromStr;
+
     use super::*;
 
     #[test]
@@ -85,8 +93,8 @@ mod tests {
 
     #[test]
     fn rejects_invalid_format() {
-        assert!(Coordinate::from_str("0.5").is_err());
-        assert!(Coordinate::from_str("abc,def").is_err());
+        assert!("0.5".parse::<Coordinate>().is_err());
+        assert!("abc,def".parse::<Coordinate>().is_err());
     }
 
     #[test]

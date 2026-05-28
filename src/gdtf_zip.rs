@@ -27,7 +27,7 @@ mod tests {
     #[test]
     fn read_zip() {
         let path = Path::new("tests/example.gdtf");
-        let file = File::create(&path).unwrap();
+        let file = File::create(path).unwrap();
 
         let mut zip = ZipWriter::new(file);
 

@@ -7,9 +7,10 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer, de::Error as DeErr
 /// The special literal "None" represents no value.
 ///
 /// Examples: `"255/1"`, `"128/2s"`, `"0/1"`, `"None"`
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Default, Clone, PartialEq, Eq)]
 pub enum DmxValue {
     /// No value (special "None" literal)
+    #[default]
     None,
     /// A concrete DMX value with byte count and conversion mode.
     Value {
@@ -18,12 +19,6 @@ pub enum DmxValue {
         /// When true, byte-shifting is used; when false, byte-mirroring.
         byte_shifting: bool,
     },
-}
-
-impl Default for DmxValue {
-    fn default() -> Self {
-        DmxValue::None
-    }
 }
 
 impl fmt::Display for DmxValue {
@@ -63,8 +58,8 @@ impl FromStr for DmxValue {
             .parse()
             .map_err(|e| format!("DmxValue invalid value '{value_part}': {e}"))?;
 
-        let (byte_count_str, byte_shifting) = if rest.ends_with('s') {
-            (&rest[..rest.len() - 1], true)
+        let (byte_count_str, byte_shifting) = if let Some(stripped) = rest.strip_suffix('s') {
+            (stripped, true)
         } else {
             (rest, false)
         };

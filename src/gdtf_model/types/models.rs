@@ -54,5 +54,5 @@ pub struct Model {
     pub svg_front_offset_y: Float,
 }
 fn zero_float() -> Float {
-    return Float(0.0);
+    Float(0.0)
 }

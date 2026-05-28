@@ -1,3 +1,5 @@
+use std::str::FromStr;
+
 use serde::{Deserialize, Serialize};
 
 use crate::gdtf_model::basic_types::Float;
@@ -18,9 +20,13 @@ impl ColorCie {
     pub fn new(x: Float, y: Float, y_luminance: Float) -> Self {
         ColorCie { x, y, y_luminance }
     }
+}
+
+impl FromStr for ColorCie {
+    type Err = String;
 
     /// Parses a `"x,y,Y"` string (e.g. `"0.3127,0.3290,100.0"`).
-    pub fn from_str(s: &str) -> Result<Self, String> {
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
         let parts: Vec<Float> = s
             .split(',')
             .map(|p| p.trim().parse().map_err(|_| "Invalid float"))
@@ -48,7 +54,7 @@ impl<'de> Deserialize<'de> for ColorCie {
         D: serde::Deserializer<'de>,
     {
         let s: String = Deserialize::deserialize(deserializer)?;
-        ColorCie::from_str(&s).map_err(serde::de::Error::custom)
+        s.parse().map_err(serde::de::Error::custom)
     }
 }
 
@@ -64,13 +70,13 @@ impl Serialize for ColorCie {
 
 #[cfg(test)]
 mod tests {
+    use std::str::FromStr;
+
     use super::*;
 
     #[test]
     fn parse_from_string() {
-        let result = ColorCie::from_str("3.2,4.2,5.3432");
-        assert!(result.is_ok());
-        let result = result.unwrap();
+        let result = ColorCie::from_str("3.2,4.2,5.3432").unwrap();
         assert_eq!(result, ColorCie::new(Float(3.2), Float(4.2), Float(5.3432)));
     }
 }

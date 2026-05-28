@@ -5,17 +5,12 @@ use std::str::FromStr;
 
 /// Interpolation scheme used when interpolating from the previous value.
 /// Allowed XML values: "Linear", "Step", "Log".
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
 pub enum Interpolation {
+    #[default]
     Linear,
     Step,
     Log,
-}
-
-impl Default for Interpolation {
-    fn default() -> Self {
-        Interpolation::Linear
-    }
 }
 
 impl fmt::Display for Interpolation {

@@ -1,3 +1,5 @@
+use std::str::FromStr;
+
 use derive_more::Display;
 use serde::{Deserialize, Serialize};
 
@@ -20,9 +22,13 @@ impl Vector3 {
     pub fn new(x: Float, y: Float, z: Float) -> Self {
         Vector3 { x, y, z }
     }
+}
+
+impl FromStr for Vector3 {
+    type Err = String;
 
     /// Parses a `"{x,y,z}"` string (e.g. `"{1.0,2.0,3.0}"`).
-    pub fn from_str(s: &str) -> Result<Self, String> {
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
         let trimmed = s.trim();
         let inner = trimmed
             .strip_prefix('{')
@@ -64,7 +70,7 @@ impl<'de> Deserialize<'de> for Vector3 {
         D: serde::Deserializer<'de>,
     {
         let s: String = Deserialize::deserialize(deserializer)?;
-        Vector3::from_str(&s).map_err(serde::de::Error::custom)
+        s.parse().map_err(serde::de::Error::custom)
     }
 }
 

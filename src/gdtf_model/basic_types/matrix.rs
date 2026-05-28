@@ -1,6 +1,8 @@
+use std::fmt;
+use std::str::FromStr;
+
 use serde::de::{Error as DeError, Visitor};
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
-use std::fmt;
 
 use crate::gdtf_model::basic_types::Float;
 
@@ -36,19 +38,23 @@ impl Matrix {
     /// Returns column-major representation (transpose of internal row-major storage).
     /// `out[col][row] = self.matrix[row][col]`
     pub fn as_column_major(&self) -> [[Float; 4]; 4] {
-        let mut out = [[Float(0.0); 4]; 4];
-        for row in 0..4 {
-            for col in 0..4 {
-                out[col][row] = self.matrix[row][col];
-            }
-        }
-        out
+        let m = self.matrix;
+        [
+            [m[0][0], m[1][0], m[2][0], m[3][0]],
+            [m[0][1], m[1][1], m[2][1], m[3][1]],
+            [m[0][2], m[1][2], m[2][2], m[3][2]],
+            [m[0][3], m[1][3], m[2][3], m[3][3]],
+        ]
     }
+}
+
+impl FromStr for Matrix {
+    type Err = String;
 
     /// Parses either:
     /// - "{a,b,c,d}{e,f,g,h}{i,j,k,l}{m,n,o,p}" (row-major rows in braces)
     /// - "a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p" (flat row-major list)
-    pub fn from_str(s: &str) -> Result<Self, String> {
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
         let s = s.trim();
         if s.is_empty() {
             return Err("empty matrix string".to_string());
@@ -149,7 +155,7 @@ impl<'de> Deserialize<'de> for Matrix {
             where
                 E: DeError,
             {
-                Matrix::from_str(v).map_err(E::custom)
+                v.parse().map_err(E::custom)
             }
         }
 

@@ -77,7 +77,7 @@ pub fn sanitize_name(input: &str) -> String {
 }
 
 fn is_gdtf_char_allowed(c: char) -> bool {
-    match c {
+    matches!(c,
         '0'..='9'
         | 'a'..='z'
         | 'A'..='Z'
@@ -99,9 +99,8 @@ fn is_gdtf_char_allowed(c: char) -> bool {
         | '>'
         | '@'
         | '_'
-        | '`' => true,
-        _ => false,
-    }
+        | '`'
+    )
 }
 
 #[cfg(test)]

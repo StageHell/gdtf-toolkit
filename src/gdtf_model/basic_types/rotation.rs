@@ -1,6 +1,8 @@
+use std::fmt;
+use std::str::FromStr;
+
 use serde::de::{Error as DeError, Visitor};
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
-use std::fmt;
 
 use crate::gdtf_model::basic_types::Float;
 
@@ -41,11 +43,15 @@ impl Rotation {
             [self.matrix[0][2], self.matrix[1][2], self.matrix[2][2]],
         ]
     }
+}
+
+impl FromStr for Rotation {
+    type Err = String;
 
     /// Parses either:
     /// - "{a,b,c}{d,e,f}{g,h,i}" (row-major rows in braces)
     /// - "a,b,c,d,e,f,g,h,i" (flat row-major list)
-    pub fn from_str(s: &str) -> Result<Self, String> {
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
         let s = s.trim();
         if s.is_empty() {
             return Err("empty rotation string".to_string());
@@ -138,7 +144,7 @@ impl<'de> Deserialize<'de> for Rotation {
             where
                 E: DeError,
             {
-                Rotation::from_str(v).map_err(E::custom)
+                v.parse().map_err(E::custom)
             }
         }
 

@@ -4,18 +4,13 @@ use std::fmt;
 use std::str::FromStr;
 
 /// Color space mode as defined in GDTF (Custom, sRGB, ProPhoto, ANSI).
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
 pub enum Mode {
     Custom,
+    #[default]
     SRGB,
     ProPhoto,
     ANSI,
-}
-
-impl Default for Mode {
-    fn default() -> Self {
-        Mode::SRGB
-    }
 }
 
 impl fmt::Display for Mode {

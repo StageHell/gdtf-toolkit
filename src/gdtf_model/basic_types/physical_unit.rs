@@ -3,8 +3,9 @@ use serde::{Deserialize, Serialize};
 /// Physical measurement unit as defined in the GDTF spec.
 ///
 /// Maps to the `PhysicalUnit` XML attribute on attributes and sub-physical units.
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+#[derive(Debug, Default, Clone, Serialize, Deserialize, PartialEq, Eq)]
 pub enum PhysicalUnit {
+    #[default]
     None,
     Percent,
     Length,            // (m)
@@ -27,12 +28,6 @@ pub enum PhysicalUnit {
     AngularAccc,       // (degree/s²)
     WaveLength,        // (nm)
     ColorComponent,
-}
-
-impl Default for PhysicalUnit {
-    fn default() -> Self {
-        PhysicalUnit::None
-    }
 }
 
 impl PhysicalUnit {

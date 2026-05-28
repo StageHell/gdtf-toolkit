@@ -1,6 +1,7 @@
 /// The type of 3D primitive used to represent a model or geometry, per GDTF.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
 pub enum PrimitiveType {
+    #[default]
     Undefined,
     Cube,
     Cylinder,
@@ -14,12 +15,6 @@ pub enum PrimitiveType {
     Base1_1,
     Scanner1_1,
     Conventional1_1,
-}
-
-impl Default for PrimitiveType {
-    fn default() -> Self {
-        PrimitiveType::Undefined
-    }
 }
 
 impl std::fmt::Display for PrimitiveType {

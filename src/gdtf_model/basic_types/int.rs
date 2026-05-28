@@ -6,7 +6,9 @@ use serde::{Deserialize, Serialize};
 /// Mirrors the GDTF `Integer` primitive type.  Like [`Float`](super::Float),
 /// the custom `Deserialize` implementation accepts string input (as produced
 /// by `quick-xml`) in addition to native integer values.
-#[derive(Debug, Clone, Copy, From, Into, Deref, Serialize, PartialEq, Eq, Hash, Display)]
+#[derive(
+    Debug, Default, Clone, Copy, From, Into, Deref, Serialize, PartialEq, Eq, Hash, Display,
+)]
 pub struct Int(pub i32);
 
 impl<'de> Deserialize<'de> for Int {
@@ -31,12 +33,6 @@ impl<'de> Deserialize<'de> for Int {
             }
         }
         deserializer.deserialize_any(IntVisitor)
-    }
-}
-
-impl Default for Int {
-    fn default() -> Self {
-        Int(0)
     }
 }
 
